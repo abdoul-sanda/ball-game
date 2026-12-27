@@ -1,0 +1,12 @@
+{
+  "appId": "com.neonarcade.ballgame",
+  "appName": "Ball Game Neon Arcade",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#080B1B"
+  }
+}

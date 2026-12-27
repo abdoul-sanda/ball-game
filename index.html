@@ -1,15 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Fall game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080B1B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>BALL GAME — Neon Arcade</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="game">
-    <div id="character"></div>
-</div>
-    
+  <div id="app">
+    <div id="game-shell">
+      <canvas id="game-canvas" aria-label="Zone de jeu Ball Game"></canvas>
+
+      <!-- IN-GAME HUD -->
+      <header id="hud" class="hud hidden" aria-hidden="true">
+        <div class="hud-stat">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-stat hud-stat-center">
+          <span class="hud-label">RECORD</span>
+          <span id="hud-best" class="hud-value hud-best">0</span>
+        </div>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause" title="Pause (Échap)">
+          <span class="pause-bars"><span></span><span></span></span>
+        </button>
+      </header>
+
+      <!-- MAIN MENU -->
+      <section id="screen-menu" class="overlay-screen active" aria-label="Menu principal">
+        <div class="menu-card">
+          <div class="badge-neon">EDITION 2.0</div>
+          <h1 class="game-logo">BALL<span>GAME</span></h1>
+          <p class="game-subtitle">NEON ARCADE</p>
+
+          <div class="best-pill">
+            <span class="best-pill-label">MEILLEUR SCORE</span>
+            <span id="menu-best-score" class="best-pill-value">0</span>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">PLAY</button>
+            <button id="btn-settings" class="btn btn-secondary" type="button">SETTINGS</button>
+          </div>
+
+          <p class="controls-hint">
+            <span class="hint-desktop">PC : Flèches / A &amp; D &bull; Échap : Pause</span>
+            <span class="hint-mobile">Tactile : Glissez pour diriger la boule</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- PAUSE OVERLAY -->
+      <section id="screen-pause" class="overlay-screen" aria-label="Pause" aria-hidden="true">
+        <div class="modal-card">
+          <h2 class="modal-title">PAUSE</h2>
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+            <button id="btn-pause-settings" class="btn btn-secondary" type="button">SETTINGS</button>
+            <button id="btn-pause-menu" class="btn btn-ghost" type="button">MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME OVER SCREEN -->
+      <section id="screen-gameover" class="overlay-screen" aria-label="Fin de partie" aria-hidden="true">
+        <div class="modal-card gameover-card">
+          <h2 class="gameover-title">GAME OVER</h2>
+          <div id="new-record-badge" class="new-record hidden">NOUVEAU RECORD !</div>
+
+          <div class="score-summary">
+            <div class="summary-box">
+              <span class="summary-label">SCORE</span>
+              <span id="gameover-score" class="summary-value">0</span>
+            </div>
+            <div class="summary-box">
+              <span class="summary-label">MEILLEUR</span>
+              <span id="gameover-best" class="summary-value summary-best">0</span>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-restart" class="btn btn-primary" type="button">RESTART</button>
+            <button id="btn-gameover-menu" class="btn btn-secondary" type="button">MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS MODAL -->
+      <section id="screen-settings" class="overlay-screen" aria-label="Paramètres" aria-hidden="true">
+        <div class="modal-card settings-card">
+          <h2 class="modal-title">SETTINGS</h2>
+
+          <div class="settings-list">
+            <label class="setting-row" for="toggle-music">
+              <span>Musique d'ambiance</span>
+              <input id="toggle-music" type="checkbox" class="toggle-input">
+              <span class="toggle-slider"></span>
+            </label>
+
+            <label class="setting-row" for="toggle-sfx">
+              <span>Effets sonores (SFX)</span>
+              <input id="toggle-sfx" type="checkbox" class="toggle-input">
+              <span class="toggle-slider"></span>
+            </label>
+
+            <label class="setting-row" for="toggle-reduced-fx">
+              <span>Effets visuels réduits</span>
+              <input id="toggle-reduced-fx" type="checkbox" class="toggle-input">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="reset-zone">
+            <button id="btn-reset-score" class="btn btn-danger" type="button">RÉINITIALISER LE RECORD</button>
+            <div id="reset-confirm" class="reset-confirm hidden">
+              <span>Confirmer la suppression du record ?</span>
+              <div class="reset-confirm-actions">
+                <button id="btn-reset-yes" class="btn btn-danger btn-sm" type="button">OUI</button>
+                <button id="btn-reset-no" class="btn btn-ghost btn-sm" type="button">NON</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-settings-back" class="btn btn-secondary" type="button">RETOUR</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/physics.js"></script>
+  <script defer src="js/platforms.js"></script>
+  <script defer src="js/player.js"></script>
+  <script defer src="js/controls.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
-<script src="script.js"></script>
 </html>

@@ -1,0 +1,19 @@
+{
+  "name": "ball-game-neon-arcade",
+  "version": "2.0.0",
+  "description": "Ball Game - Neon Arcade Edition (PC & Android WebView via Capacitor)",
+  "private": true,
+  "scripts": {
+    "prepare:www": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});fs.copyFileSync('index.html','www/index.html');fs.cpSync('css','www/css',{recursive:true});fs.cpSync('js','www/js',{recursive:true});\"",
+    "cap:add": "npm run prepare:www && npx cap add android",
+    "cap:sync": "npm run prepare:www && npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
